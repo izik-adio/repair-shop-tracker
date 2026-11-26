@@ -2,10 +2,12 @@ import { useState } from "react";
 import FilterBar from "./FilterBar";
 import JobCard from "./JobCard";
 
-export default function JobList({ jobs, onUpdateJob }) {
+export default function JobList({ jobs, onUpdateJob, settings }) {
   const statusList = ["bench", "quoted", "repair", "ready", "done", "shelf"];
+  const [selectedJobId, setSelectedJobId] = useState(null);
   const [filterValue, setFilterValue] = useState("all");
 
+  // check for what jobs to display based on the selected status tab
   const visibleJobs =
     filterValue === "all"
       ? jobs
@@ -13,11 +15,13 @@ export default function JobList({ jobs, onUpdateJob }) {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* display the status bar */}
       <FilterBar
         status={["all", ...statusList]}
         setFilterValue={setFilterValue}
         filterValue={filterValue}
       />
+
       <div className="flex flex-col gap-3.5">
         {visibleJobs.length === 0 ? (
           <div className="text-center py-12 px-4 bg-white rounded-2xl border border-dashed border-[#CBD5E1] text-[#475569] text-sm">
@@ -35,6 +39,7 @@ export default function JobList({ jobs, onUpdateJob }) {
               job={job}
               onUpdateJob={onUpdateJob}
               statusList={statusList}
+              settings={settings}
             />
           ))
         )}

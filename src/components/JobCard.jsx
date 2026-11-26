@@ -1,5 +1,5 @@
 import CollectPayment from "./CollectPayment";
-
+import { handleClick } from "../whatsapp";
 const statusThemes = {
   bench: "bg-[#E0F2FE] text-[#0369A1] border-sky-300",
   quoted: "bg-[#FEF3C7] text-[#B45309] border-amber-300",
@@ -9,7 +9,7 @@ const statusThemes = {
   done: "bg-[#E2E8F0] text-[#334155] border-slate-400",
 };
 
-export default function JobCard({ job, onUpdateJob, statusList }) {
+export default function JobCard({ job, onUpdateJob, statusList, settings }) {
   const balance = job.quotedCost - job.amountPaid;
 
   return (
@@ -57,7 +57,8 @@ export default function JobCard({ job, onUpdateJob, statusList }) {
             value={job.status}
             onChange={(e) => onUpdateJob(job.id, e.target.value)}
             className={`min-h-[48px] px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer border shadow-xs transition-transform active:scale-[0.97] outline-none ${
-              statusThemes[job.status] || "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]"
+              statusThemes[job.status] ||
+              "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]"
             }`}
           >
             {statusList.map((s) => (
@@ -94,12 +95,35 @@ export default function JobCard({ job, onUpdateJob, statusList }) {
       </div>
 
       {balance > 0 && (
-        <CollectPayment
-          onUpdateJob={onUpdateJob}
-          job={job}
-          balance={balance}
-        />
+        <CollectPayment onUpdateJob={onUpdateJob} job={job} balance={balance} />
       )}
+
+      {/* send message */}
+      <div>
+        {job.status == "ready" ? (
+          <SendMessage
+            btnMsg={"Ready for Pickup"}
+            job={job}
+            settings={settings}
+          />
+        ) : (
+          <SendMessage btnMsg={"Send Quote"} job={job} settings={settings} />
+        )}
+      </div>
     </div>
+  );
+}
+
+function SendMessage({ btnMsg, job, settings }) {
+  return (
+    <button
+      onClick={() => {
+        const response = handleClick(job, settings.shopName);
+        // response[0] is either true or flase based on the phonenumber validity
+        response[0] ? window.open(response[1]) : alert(response[1]);
+      }}
+    >
+      {btnMsg}
+    </button>
   );
 }
