@@ -7,6 +7,7 @@ const initialFormState = {
   fault: "",
   quotedCost: "",
   amountPaid: "",
+  dateIn: "",
 };
 
 export default function QuickDropForm({ onAddJob, nextTapeTag }) {
@@ -44,6 +45,7 @@ export default function QuickDropForm({ onAddJob, nextTapeTag }) {
       status: "bench",
       quotedCost: Number(formData.quotedCost) || 0,
       amountPaid: initialDeposit > 0 ? [[initialDeposit, today]] : [],
+      dateIn: new Date().toISOString().split("T")[0],
     };
 
     onAddJob(newJob);
