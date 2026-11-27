@@ -10,7 +10,7 @@ function cleanPhoneNumber(phone) {
 
   //   handle NGN country code
   if (number.startsWith("234")) {
-    number.slice(3);
+    number = number.slice(3);
   }
 
   // remove leading zero
@@ -53,7 +53,7 @@ Please reply to confirm if we should proceed.`;
   // return error message if phone-number is wrong
   return cleanPhone === 0
     ? [false, `The Phone Number: ${job.phone} is incorrect`]
-    : [true, `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}:`];
+    : [true, `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`];
 }
 
 export function handleClick(job, shopName) {

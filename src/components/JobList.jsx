@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import FilterBar from "./FilterBar";
 import JobCard from "./JobCard";
 import JobDetail from "./JobDetail";

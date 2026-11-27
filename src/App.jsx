@@ -1,4 +1,3 @@
-import { useState } from "react";
 import MetricStrip from "./components/MetricStrip";
 import JobList from "./components/JobList";
 import QuickDropForm from "./components/QuickDropForm";

@@ -62,7 +62,10 @@ export default function JobCard({
         </div>
 
         {/* Status Dropdown */}
-        <label className="flex items-center justify-between gap-2 text-xs font-semibold text-[#475569] uppercase tracking-wide">
+        <label
+          className="flex items-center justify-between gap-2 text-xs font-semibold text-[#475569] uppercase tracking-wide"
+          onClick={(e) => e.stopPropagation()}
+        >
           <span>Status:</span>
           <select
             value={job.status}
@@ -106,11 +109,17 @@ export default function JobCard({
       </div>
 
       {balance > 0 && (
-        <CollectPayment onUpdateJob={onUpdateJob} job={job} balance={balance} />
+        <div onClick={(e) => e.stopPropagation()}>
+          <CollectPayment
+            onUpdateJob={onUpdateJob}
+            job={job}
+            balance={balance}
+          />
+        </div>
       )}
 
       {/* send message */}
-      <div>
+      <div onClick={(e) => e.stopPropagation()}>
         {job.status == "ready" ? (
           <SendMessage
             btnMsg={"Ready for Pickup"}
@@ -123,7 +132,7 @@ export default function JobCard({
       </div>
 
       {/* delete job */}
-      {children}
+      <div onClick={(e) => e.stopPropagation()}>{children}</div>
     </div>
   );
 }
