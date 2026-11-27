@@ -20,25 +20,12 @@ export default function App() {
   );
 
   function handleAddJob(newJob) {
+    console.log(newJob);
     setJobs((prevJobs) => [...prevJobs, newJob]);
     setSettings((settings) => ({
       ...settings,
       lastTapeIndex: newJob.tapeTag,
     }));
-  }
-
-  function handleUpdateJob(id, status = "", pay = 0) {
-    setJobs((prevJobs) =>
-      prevJobs.map((job) =>
-        job.id === id
-          ? {
-              ...job,
-              status: status || job.status,
-              amountPaid: job.amountPaid + pay,
-            }
-          : job,
-      ),
-    );
   }
 
   const nextTapeTag =
@@ -49,11 +36,7 @@ export default function App() {
       <div className="w-full max-w-[480px] mx-auto min-h-screen px-4 pt-4 pb-28 flex flex-col gap-4">
         <Header jobs={jobs} />
         <MetricStrip jobs={jobs} />
-        <JobList
-          jobs={jobs}
-          onUpdateJob={handleUpdateJob}
-          settings={settings}
-        />
+        <JobList jobs={jobs} setJobs={setJobs} settings={settings} />
         <QuickDropForm onAddJob={handleAddJob} nextTapeTag={nextTapeTag} />
       </div>
     </div>

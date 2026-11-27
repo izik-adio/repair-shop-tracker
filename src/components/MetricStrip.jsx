@@ -1,3 +1,5 @@
+import { getJobBalance } from "../utils/payment";
+
 export default function MetricStrip({ jobs }) {
   const activeCount = jobs.filter(
     (job) => !["done", "shelf"].includes(job.status)
@@ -7,7 +9,7 @@ export default function MetricStrip({ jobs }) {
 
   const uncollectedCash = jobs
     .filter((job) => job.status !== "shelf")
-    .reduce((acc, job) => acc + (job.quotedCost - job.amountPaid), 0);
+    .reduce((acc, job) => acc + getJobBalance(job), 0);
 
   return (
     <div className="grid grid-cols-3 gap-2.5 p-3 bg-white border border-[#CBD5E1] rounded-2xl shadow-xs">

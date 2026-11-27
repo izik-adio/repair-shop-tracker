@@ -1,3 +1,5 @@
+import { getJobBalance } from "./utils/payment";
+
 function cleanPhoneNumber(phone) {
   // remove space bracket hyphen and all non bracket no
   let number = String(phone).replace(/\D/g, "");
@@ -29,7 +31,7 @@ function cleanPhoneNumber(phone) {
 function buildReadyLink(job, shopName) {
   const cleanPhone = Number(cleanPhoneNumber(job.phone));
   const msg = `Good day ${job.customerName}! Your ${job.deviceModel} is repaired, tested and ready for pickup at ${shopName}.
-Outstanding balance: ₦${job.quotedCost - job.amountPaid}
+Outstanding balance: ₦${getJobBalance(job)}
 Warranty: 30 days.
 Thank you!`;
 

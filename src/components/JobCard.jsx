@@ -1,5 +1,6 @@
 import CollectPayment from "./CollectPayment";
 import { handleClick } from "../whatsapp";
+import { getJobBalance } from "../utils/payment";
 const statusThemes = {
   bench: "bg-[#E0F2FE] text-[#0369A1] border-sky-300",
   quoted: "bg-[#FEF3C7] text-[#B45309] border-amber-300",
@@ -9,11 +10,21 @@ const statusThemes = {
   done: "bg-[#E2E8F0] text-[#334155] border-slate-400",
 };
 
-export default function JobCard({ job, onUpdateJob, statusList, settings }) {
-  const balance = job.quotedCost - job.amountPaid;
+export default function JobCard({
+  job,
+  onUpdateJob,
+  statusList,
+  settings,
+  handleClick,
+  children,
+}) {
+  const balance = getJobBalance(job);
 
   return (
-    <div className="bg-white border border-[#CBD5E1] rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow flex flex-col gap-3">
+    <div
+      className="bg-white border border-[#CBD5E1] rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow flex flex-col gap-3"
+      onClick={handleClick}
+    >
       <div className="space-y-3">
         {/* Header: Tape Tag + Device Model */}
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
@@ -89,7 +100,7 @@ export default function JobCard({ job, onUpdateJob, statusList, settings }) {
                 : "bg-emerald-50 text-emerald-700 border-emerald-200"
             }`}
           >
-            -₦{balance.toLocaleString()}
+            -₦{balance}
           </span>
         </p>
       </div>
@@ -110,6 +121,9 @@ export default function JobCard({ job, onUpdateJob, statusList, settings }) {
           <SendMessage btnMsg={"Send Quote"} job={job} settings={settings} />
         )}
       </div>
+
+      {/* delete job */}
+      {children}
     </div>
   );
 }

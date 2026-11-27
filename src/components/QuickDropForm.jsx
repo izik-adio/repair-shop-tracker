@@ -27,9 +27,15 @@ export default function QuickDropForm({ onAddJob, nextTapeTag }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+    const today = new Date().toISOString().split("T")[0];
+
+    const initialDeposit = Number(formData.amountPaid) || 0;
 
     const newJob = {
-      id: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `job-${Date.now()}`,
+      id:
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `job-${Date.now()}`,
       tapeTag: nextTapeTag,
       customerName: formData.customerName.trim(),
       phone: formData.phone.trim(),
@@ -37,7 +43,7 @@ export default function QuickDropForm({ onAddJob, nextTapeTag }) {
       fault: formData.fault.trim(),
       status: "bench",
       quotedCost: Number(formData.quotedCost) || 0,
-      amountPaid: Number(formData.amountPaid) || 0,
+      amountPaid: initialDeposit > 0 ? [[initialDeposit, today]] : [],
     };
 
     onAddJob(newJob);
@@ -51,12 +57,16 @@ export default function QuickDropForm({ onAddJob, nextTapeTag }) {
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-[#0F172A] m-0">Quick Drop</h2>
+              <h2 className="text-lg font-bold text-[#0F172A] m-0">
+                Quick Drop
+              </h2>
               <span className="px-2 py-0.5 bg-slate-900 text-white text-[11px] font-black rounded-md tabular-nums">
                 #{nextTapeTag}
               </span>
             </div>
-            <p className="text-xs text-[#475569] m-0">Log incoming repair device</p>
+            <p className="text-xs text-[#475569] m-0">
+              Log incoming repair device
+            </p>
           </div>
           <button
             type="button"
