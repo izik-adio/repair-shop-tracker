@@ -1,16 +1,25 @@
 import { getJobBalance } from "../utils/payment";
 
 const statusThemes = {
-  bench:  "bg-sky-50 text-sky-700 border-sky-200",
+  bench: "bg-sky-50 text-sky-700 border-sky-200",
   quoted: "bg-amber-50 text-amber-700 border-amber-200",
   repair: "bg-violet-50 text-violet-700 border-violet-200",
-  ready:  "bg-emerald-50 text-emerald-700 border-emerald-200",
-  shelf:  "bg-slate-100 text-slate-500 border-slate-200",
-  done:   "bg-slate-200 text-slate-500 border-slate-300",
+  ready: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  shelf: "bg-slate-100 text-slate-500 border-slate-200",
+  done: "bg-slate-200 text-slate-500 border-slate-300",
 };
 
 export default function JobCard({ job, onClick }) {
   const balance = getJobBalance(job);
+  function setStatus() {
+    if (balance > 0) {
+      return `-₦${balance.toLocaleString()}`;
+    }
+    if (job.quotedCost === 0) {
+      return "UnQuoted";
+    }
+    return "✓ Paid";
+  }
 
   return (
     <button
@@ -45,7 +54,8 @@ export default function JobCard({ job, onClick }) {
       <div className="shrink-0 flex flex-col items-end gap-1.5">
         <span
           className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-xl border ${
-            statusThemes[job.status] ?? "bg-slate-100 text-slate-500 border-slate-200"
+            statusThemes[job.status] ??
+            "bg-slate-100 text-slate-500 border-slate-200"
           }`}
         >
           {job.status}
@@ -55,7 +65,7 @@ export default function JobCard({ job, onClick }) {
             balance > 0 ? "text-rose-600" : "text-emerald-600"
           }`}
         >
-          {balance > 0 ? `-₦${balance.toLocaleString()}` : "✓ Paid"}
+          {setStatus()}
         </span>
       </div>
 
@@ -67,7 +77,11 @@ export default function JobCard({ job, onClick }) {
         stroke="currentColor"
         strokeWidth={2.5}
       >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M8.25 4.5l7.5 7.5-7.5 7.5"
+        />
       </svg>
     </button>
   );

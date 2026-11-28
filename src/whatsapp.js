@@ -63,5 +63,7 @@ export function handleClick(job, shopName) {
       ? buildReadyLink(job, shopName)
       : buildQuoteLink(job, shopName);
 
-  return response;
+  return job.quotedCost === 0
+    ? [false, `The Quoted Cost is not set yet`]
+    : response;
 }

@@ -5,8 +5,8 @@ const initialFormState = {
   phone: "",
   deviceModel: "",
   fault: "",
-  quotedCost: "",
-  amountPaid: "",
+  quotedCost: 0,
+  amountPaid: 0,
   dateIn: "",
 };
 
@@ -94,7 +94,7 @@ export default function QuickDropForm({ onAddJob, nextTapeTag }) {
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-[#475569] uppercase tracking-wide">
-            Name:
+            Name
             <input
               required
               type="text"
@@ -120,7 +120,7 @@ export default function QuickDropForm({ onAddJob, nextTapeTag }) {
           </label>
 
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-[#475569] uppercase tracking-wide">
-            Device:
+            Device
             <input
               required
               type="text"
@@ -133,7 +133,7 @@ export default function QuickDropForm({ onAddJob, nextTapeTag }) {
           </label>
 
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-[#475569] uppercase tracking-wide">
-            Fault:
+            Fault
             <textarea
               type="text"
               name="fault"

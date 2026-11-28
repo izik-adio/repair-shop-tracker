@@ -43,6 +43,12 @@ export default function JobList({ jobs, setJobs, settings }) {
     );
   }, [filterValue, jobs]);
 
+  // Count of jobs per status (and total for "all")
+  const statusCounts = { all: jobs.length };
+  for (const s of statusList) {
+    statusCounts[s] = jobs.filter((j) => j.status === s).length;
+  }
+
   return (
     <>
       <div className="flex flex-col gap-4">
@@ -50,6 +56,7 @@ export default function JobList({ jobs, setJobs, settings }) {
           status={["all", ...statusList]}
           setFilterValue={setFilterValue}
           filterValue={filterValue}
+          statusCounts={statusCounts}
         />
 
         <SearchJobs jobs={jobs} setVisibleJobs={setVisibleJobs} />
