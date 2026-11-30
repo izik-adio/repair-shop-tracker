@@ -1,92 +1,95 @@
-# Repair Shop Tracker (v0.1)
+# Repair Shop Tracker (v0.2)
 
-A fast, lightweight workshop management web app built by a laptop technician to replace manual paper notebooks and unorganized counter intake with a streamlined digital pipeline.
-
-Designed specifically for repair desks and hardware workshops, Repair Shop Tracker eliminates lost devices, missing tickets, and untracked balances through physical **Tape ID** matching, live status tracking, and automated Naira (₦) financial accounting.
+A workshop management web app built by a laptop technician to replace paper notebooks with a fast digital intake pipeline. Designed for repair desks and hardware shops — physical **Tape ID** matching, live status tracking, and Naira (₦) financial accounting.
 
 ---
 
-## ⚡ Overview
+## Features
 
-In a bustling electronics repair shop, paper job cards get smudged, misplaced, or decoupled from customer gear. Repair Shop Tracker bridges physical workshop workflow with digital speed:
-- **Tape ID Tracking:** Auto-increments physical masking-tape ID numbers affixed directly onto customer laptops, chargers, and parts.
-- **Visual Status Pipelines:** Moves jobs seamlessly across operational stages:
-  - `bench` &mdash; Under diagnostic review on the bench
-  - `quoted` &mdash; Diagnostic complete; awaiting customer price approval
-  - `repair` &mdash; Approved and actively undergoing component/board repair
-  - `ready` &mdash; Repaired, tested, and waiting for customer pickup
-  - `done` &mdash; Collected and completely settled
-  - `shelf` &mdash; Cold storage or awaiting parts
-- **Financial Balance Engine:** Automatically calculates total cost, deposit, and outstanding balance in Naira (₦) per job and across the workshop.
+### Job Management
+- **Quick Drop Intake** — Counter modal capturing customer name, WhatsApp contact, device model, reported fault, deposit, and Tape Tag
+- **Job Detail Sheet** — Full bottom-sheet view per job with in-place editing (name, phone, device, fault, quoted cost) without leaving the dashboard
+- **Status Pipeline** — Six stages with one-tap progression:
+  - `bench` — On the diagnostic bench
+  - `quoted` — Awaiting customer approval
+  - `repair` — Actively under repair
+  - `ready` — Repaired, awaiting pickup
+  - `done` — Collected and settled
+  - `shelf` — Cold storage / awaiting parts
+- **Repair Task Checklist** — Per-job step list with done/undone toggle, progress bar, and completion counter. Persisted independently per job in `localStorage`
 
----
+### Search & Filtering
+- **Live Search** — Apple-style search bar with auto-focus on open, Escape to clear, and real-time filtering across all job fields (name, device, fault, phone, tape tag)
+- **Status Filter Pills** — One-tap queue filtering (`All`, `Bench`, `Quoted`, `Repair`, `Ready`, `Done`, `Shelf`) with live count badges per status
 
-## 🚀 Current Features (v0.1)
+### Finances
+- **Payment Log** — Tracks each payment as a `[amount, date]` entry; full log visible per job with running total and outstanding balance
+- **Inline Payment Collection** — Collect partial or full payments directly from the Job Detail sheet
+- **Dashboard Metrics** — Live strip showing active jobs, devices ready for pickup, and total uncollected cash (₦)
 
-- **Real-Time Metric Strip:** High-visibility heads-up display tracking:
-  - **Active Jobs** currently in the repair pipeline
-  - **Ready for Pickup** devices awaiting collection
-  - **Uncollected Cash (₦)** outstanding balance across all uncollected jobs
-- **Status Filter Pills:** One-tap filtering (`All`, `Bench`, `Quoted`, `Repair`, `Ready`, `Done`, `Shelf`) with dynamic count badges to quickly inspect specific queue states.
-- **Quick Drop Intake Form:** Fast counter intake modal/drawer capturing customer name, WhatsApp contact, device model, reported fault, initial deposit, and assigned Tape Tag.
-- **Inline Partial Payment Collection:** On-the-fly payment logger updating job balance without needing to leave the dashboard.
-- **Daylight-Friendly Mobile-First UI:** Tailored with crisp contrast, clean borders, and light-mode design tokens optimized for phone screens under bright workshop lighting.
+### Communication
+- **WhatsApp Messaging** — Context-aware pre-filled messages:
+  - `quoted` → sends diagnosis + cost breakdown + deposit request
+  - `ready` → sends pickup notification with outstanding balance
+  - Nigerian phone numbers normalized automatically (`0XX`, `+234`, `00234` → `234XXXXXXXXXX`)
 
----
-
-## 🛠️ Tech Stack
-
-- **Framework:** [React 19](https://react.dev/)
-- **Build Tool:** [Vite](https://vite.dev/)
-- **Styling:** CSS3 & [Tailwind CSS v4](https://tailwindcss.com/) with custom Light Mode design tokens
-- **Linting & Code Quality:** ESLint 9
-
----
-
-## 🗺️ Product Roadmap
-
-- [x] **v0.1 — Core State Engine (Current):**
-  - Interactive job intake, dynamic tape tagging, status progression, balance calculation, and workshop KPI strip.
-- [ ] **v0.2 — Persistence & Communication:**
-  - `localStorage` and IndexedDB offline persistence for network resilience.
-  - One-click WhatsApp notification links (`wa.me`) with pre-filled status and balance alerts.
-- [ ] **v0.3 — Mobile & Ecosystem Expansion:**
-  - Full TypeScript migration.
-  - Native cross-platform build via React Native & Expo for camera-based barcode/Tape ID scanning and push notifications.
+### Data & Persistence
+- **`localStorage` Persistence** — All jobs, settings, and per-job task lists survive page refreshes with no backend
+- **JSON Backup / Restore** — Export a versioned `.json` snapshot (`jobs + settings + tasksByJobId`) and restore it in one step
+- **Intake Date** — `dateIn` stamped on every job and shown on the job card
 
 ---
 
-## 🏁 Getting Started
+## Tech Stack
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18.0.0 or higher recommended)
-- `npm` (comes with Node.js)
-
-### Installation & Local Setup
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/izik-adio/repair-shop-tracker.git
-   cd repair-shop-tracker
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the local development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
+| Layer | Technology |
+|---|---|
+| Framework | [React 19](https://react.dev/) |
+| Build Tool | [Vite](https://vite.dev/) |
+| Styling | [Tailwind CSS v4](https://tailwindcss.com/) + custom light-mode design tokens |
+| Linting | ESLint 9 |
 
 ---
 
-## 📄 License
+## Getting Started
 
-This project is licensed under the [MIT License](LICENSE).
+**Prerequisites:** Node.js v18+ and npm.
+
+```bash
+# Clone
+git clone https://github.com/izik-adio/repair-shop-tracker.git
+cd repair-shop-tracker
+
+# Install
+npm install
+
+# Dev server
+npm run dev
+
+# Production build
+npm run build
+```
+
+---
+
+## Roadmap
+
+- [x] **v0.1** — Core state engine: intake, tape tagging, status pipeline, balance calculation, KPI strip
+- [x] **v0.2** — Persistence, communication & editing:
+  - `localStorage` persistence for jobs, settings, and per-job task lists
+  - WhatsApp messaging (quote + pickup notifications)
+  - In-place job editing from the detail sheet
+  - Live search across all job fields
+  - Payment log with per-entry date tracking
+  - JSON backup and restore
+  - Per-job repair task checklist with progress tracking
+  - Intake date stamping
+- [ ] **v0.3** — Mobile & ecosystem expansion:
+  - Full TypeScript migration
+  - Native cross-platform via React Native + Expo (camera-based Tape ID scanning, push notifications)
+
+---
+
+## License
+
+[MIT](LICENSE)
