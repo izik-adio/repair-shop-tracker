@@ -11,16 +11,13 @@ export default function JobList({ jobs, setJobs, settings }) {
 
   const selectedJob = jobs.find((j) => j.id === selectedJobId) ?? null;
 
-  function onUpdateJob(id, status = "", pay = 0) {
-    const today = new Date().toISOString().split("T")[0];
+  function onUpdateJob(id, updatedFields) {
     setJobs((prevJobs) =>
       prevJobs.map((job) =>
         job.id === id
           ? {
               ...job,
-              status: status || job.status,
-              amountPaid:
-                pay > 0 ? [...job.amountPaid, [pay, today]] : job.amountPaid,
+              ...updatedFields,
             }
           : job,
       ),

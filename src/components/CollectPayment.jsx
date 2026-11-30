@@ -5,6 +5,7 @@ export default function CollectPayment({ onUpdateJob, job, balance }) {
   const [error, setError] = useState("");
 
   function handlePay() {
+    const today = new Date().toISOString().split("T")[0];
     const amount = Number(paymentAmount);
 
     if (!paymentAmount || isNaN(amount) || amount <= 0) {
@@ -20,7 +21,9 @@ export default function CollectPayment({ onUpdateJob, job, balance }) {
       return;
     }
 
-    onUpdateJob(job.id, job.status, amount);
+    onUpdateJob(job.id, {
+      amountPaid: [...job.amountPaid, [amount, today]],
+    });
     setPaymentAmount("");
     setError("");
   }
